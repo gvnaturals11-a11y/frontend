@@ -60,7 +60,11 @@ class ApiClient {
 
       // Don't set Content-Type for FormData, let browser set it with boundary
       if (config.data instanceof FormData) {
-        delete config.headers['Content-Type']
+        if (typeof (config.headers as any)?.delete === 'function') {
+          (config.headers as any).delete('Content-Type')
+        } else if (config.headers) {
+          delete config.headers['Content-Type']
+        }
       }
 
       return config

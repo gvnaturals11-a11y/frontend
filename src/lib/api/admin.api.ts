@@ -34,20 +34,16 @@ export const adminApi = {
     if (data.description) formData.append('description', data.description)
     formData.append('price_per_kg', data.price_per_kg.toString())
     formData.append('stock_kg', data.stock_kg.toString())
-    if (data.shipping_cost_1kg !== undefined) formData.append('shipping_cost_1kg', data.shipping_cost_1kg.toString())
-    if (data.shipping_cost_2kg !== undefined) formData.append('shipping_cost_2kg', data.shipping_cost_2kg.toString())
-    if (data.shipping_cost_5kg !== undefined) formData.append('shipping_cost_5kg', data.shipping_cost_5kg.toString())
-    if (data.shipping_cost_10kg !== undefined) formData.append('shipping_cost_10kg', data.shipping_cost_10kg.toString())
+    if (Number.isFinite(data.shipping_cost_1kg)) formData.append('shipping_cost_1kg', data.shipping_cost_1kg!.toString())
+    if (Number.isFinite(data.shipping_cost_2kg)) formData.append('shipping_cost_2kg', data.shipping_cost_2kg!.toString())
+    if (Number.isFinite(data.shipping_cost_5kg)) formData.append('shipping_cost_5kg', data.shipping_cost_5kg!.toString())
+    if (Number.isFinite(data.shipping_cost_10kg)) formData.append('shipping_cost_10kg', data.shipping_cost_10kg!.toString())
     formData.append('is_active', (data.is_active ?? true).toString())
     if (data.image) {
       formData.append('image', data.image)
     }
 
-    return apiClient.admin.post('/admin/products', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    })
+    return apiClient.admin.post('/admin/products', formData)
   },
 
   updateProduct: async (id: string, data: Partial<CreateProductRequest>): Promise<ApiResponse<Product>> => {
@@ -55,22 +51,18 @@ export const adminApi = {
     if (data.name) formData.append('name', data.name)
     if (data.slug) formData.append('slug', data.slug)
     if (data.description !== undefined) formData.append('description', data.description || '')
-    if (data.price_per_kg !== undefined) formData.append('price_per_kg', data.price_per_kg.toString())
-    if (data.stock_kg !== undefined) formData.append('stock_kg', data.stock_kg.toString())
-    if (data.shipping_cost_1kg !== undefined) formData.append('shipping_cost_1kg', data.shipping_cost_1kg.toString())
-    if (data.shipping_cost_2kg !== undefined) formData.append('shipping_cost_2kg', data.shipping_cost_2kg.toString())
-    if (data.shipping_cost_5kg !== undefined) formData.append('shipping_cost_5kg', data.shipping_cost_5kg.toString())
-    if (data.shipping_cost_10kg !== undefined) formData.append('shipping_cost_10kg', data.shipping_cost_10kg.toString())
+    if (Number.isFinite(data.price_per_kg)) formData.append('price_per_kg', data.price_per_kg!.toString())
+    if (Number.isFinite(data.stock_kg)) formData.append('stock_kg', data.stock_kg!.toString())
+    if (Number.isFinite(data.shipping_cost_1kg)) formData.append('shipping_cost_1kg', data.shipping_cost_1kg!.toString())
+    if (Number.isFinite(data.shipping_cost_2kg)) formData.append('shipping_cost_2kg', data.shipping_cost_2kg!.toString())
+    if (Number.isFinite(data.shipping_cost_5kg)) formData.append('shipping_cost_5kg', data.shipping_cost_5kg!.toString())
+    if (Number.isFinite(data.shipping_cost_10kg)) formData.append('shipping_cost_10kg', data.shipping_cost_10kg!.toString())
     if (data.is_active !== undefined) formData.append('is_active', data.is_active.toString())
     if (data.image) {
       formData.append('image', data.image)
     }
 
-    return apiClient.admin.put(`/admin/products/${id}`, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    })
+    return apiClient.admin.put(`/admin/products/${id}`, formData)
   },
 
   deleteProduct: async (id: string): Promise<ApiResponse<void>> => {

@@ -69,9 +69,9 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         alert('Please select an image file')
         return
       }
-      // Validate file size (5MB)
-      if (file.size > 20 * 1024 * 1024) {
-        alert('Image size should be less than 5MB')
+      // Validate file size (10MB, matching backend multer limit)
+      if (file.size > 10 * 1024 * 1024) {
+        alert('Image size should be less than 10MB')
         return
       }
       setSelectedFile(file)
