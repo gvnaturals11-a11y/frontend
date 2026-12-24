@@ -52,6 +52,14 @@ export const ContactSection: React.FC = () => {
                   <p className="text-coffee-300">
                     Sarola, Jhajjar, Haryana, India (124108)
                   </p>
+                  <a
+                    href="https://maps.app.goo.gl/ZvyY9zTgEAQPAS4R7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-1 text-sm text-coffee-200 underline hover:text-white transition-colors"
+                  >
+                    View on Google Maps
+                  </a>
                 </div>
               </div>
 
@@ -61,7 +69,9 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Phone</h4>
-                  <p className="text-coffee-300">+91 8222073728</p>
+                  <a href="tel:+918307373904" className="text-coffee-300 hover:text-white transition-colors">
+                    +91 8307373904
+                  </a>
                 </div>
               </div>
 

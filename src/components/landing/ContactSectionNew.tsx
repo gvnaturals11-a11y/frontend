@@ -89,12 +89,33 @@ export const ContactSectionNew: React.FC = () => {
 
               <div className="space-y-6">
                 {[
-                  { icon: MapPin, title: 'Address', content: 'Sarola, Jhajjar, Haryana, India (124108)' },
-                  { icon: Phone, title: 'Phone', content: '+91 8222073728' },
-                  { icon: Mail, title: 'Email', content: 'gvnaturals11@gmail.com' },
-                  { icon: Clock, title: 'Business Hours', content: 'Monday - Friday: 9:00 AM - 6:00 PM\nSaturday: 10:00 AM - 4:00 PM\nSunday: Closed' },
+                  {
+                    icon: MapPin,
+                    title: 'Address',
+                    content: 'Sarola, Jhajjar, Haryana, India (124108)',
+                    href: 'https://maps.app.goo.gl/ZvyY9zTgEAQPAS4R7',
+                    linkLabel: 'View on Google Maps',
+                  },
+                  {
+                    icon: Phone,
+                    title: 'Phone',
+                    content: '+91 8307373904',
+                    href: 'tel:+918307373904',
+                  },
+                  {
+                    icon: Mail,
+                    title: 'Email',
+                    content: 'gvnaturals11@gmail.com',
+                    href: 'mailto:gvnaturals11@gmail.com',
+                  },
+                  {
+                    icon: Clock,
+                    title: 'Business Hours',
+                    content: 'Monday - Friday: 9:00 AM - 6:00 PM\nSaturday: 10:00 AM - 4:00 PM\nSunday: Closed',
+                  },
                 ].map((item, index) => {
                   const Icon = item.icon
+                  const isExternal = item.href?.startsWith('http')
                   return (
                     <motion.div
                       key={index}
@@ -113,7 +134,26 @@ export const ContactSectionNew: React.FC = () => {
                       </motion.div>
                       <div>
                         <h4 className="font-semibold mb-1">{item.title}</h4>
-                        <p className="text-coffee-200 whitespace-pre-line">{item.content}</p>
+                        {item.href && !item.linkLabel ? (
+                          <a
+                            href={item.href}
+                            className="text-coffee-200 hover:text-white transition-colors whitespace-pre-line"
+                          >
+                            {item.content}
+                          </a>
+                        ) : (
+                          <p className="text-coffee-200 whitespace-pre-line">{item.content}</p>
+                        )}
+                        {item.href && item.linkLabel && (
+                          <a
+                            href={item.href}
+                            target={isExternal ? '_blank' : undefined}
+                            rel={isExternal ? 'noopener noreferrer' : undefined}
+                            className="inline-block mt-1 text-sm text-coffee-300 underline hover:text-white transition-colors"
+                          >
+                            {item.linkLabel}
+                          </a>
+                        )}
                       </div>
                     </motion.div>
                   )

@@ -149,7 +149,23 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               <h4 className="font-semibold text-white mb-4">Contact</h4>
               <ul className="space-y-2 text-sm text-coffee-300">
                 <li>Email: gvnaturals11@gmail.com</li>
-                <li>Phone: +91 8222073728</li>
+                <li>
+                  Phone:{' '}
+                  <a href="tel:+918307373904" className="hover:text-white transition-colors">
+                    +91 8307373904
+                  </a>
+                </li>
+                <li>
+                  Location:{' '}
+                  <a
+                    href="https://maps.app.goo.gl/ZvyY9zTgEAQPAS4R7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-white transition-colors"
+                  >
+                    View on Google Maps
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
